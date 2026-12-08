@@ -6,7 +6,7 @@ autoInstallPeers: false
 overrides:
   "brace-expansion@<5.0.11": "5.1.4"
   "postcss@<8.5.23": "8.5.34"
-  "minimatch@>=7.0.0 <11.0.1": "11.0.10"
+  "minimatch@>=7.0.0 <11.0.1": "11.0.11"
   cssom: "link:./vendor/cssom"
   html-escaper: "link:./vendor/html-escaper"
   uhyphen: "link:./vendor/uhyphen"

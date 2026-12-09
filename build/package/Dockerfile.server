@@ -14,7 +14,7 @@ COPY web/ ./
 RUN pnpm build
 
 # Stage 2: Build Go API Server
-FROM golang:1.26.11@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62 AS backend-builder
+FROM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS backend-builder
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download

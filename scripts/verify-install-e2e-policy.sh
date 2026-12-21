@@ -147,8 +147,11 @@ assert_contains "$ROOT_DIR/.gitignore" "artifacts/install-e2e*/"
 assert_contains "$ROOT_DIR/.dockerignore" "artifacts"
 assert_contains "$ROOT_DIR/.dockerignore" "web/node_modules"
 
-assert_contains "$ROOT_DIR/build/package/Dockerfile.server" "FROM golang:1.26.11@sha256:"
-assert_contains "$ROOT_DIR/build/package/Dockerfile.controller" "FROM golang:1.26.11@sha256:"
-assert_contains "$ROOT_DIR/build/package/Dockerfile.sim-driver" "FROM golang:1.26.11@sha256:"
+# Container builders must use the same Go release as go.mod, so the images and CI test the same toolchain.
+go_version=$(sed -nE 's/^go ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p' "$ROOT_DIR/go.mod")
+[[ -n "$go_version" ]] || fail "go.mod must declare a go X.Y.Z version"
+assert_contains "$ROOT_DIR/build/package/Dockerfile.server" "FROM golang:${go_version}@sha256:"
+assert_contains "$ROOT_DIR/build/package/Dockerfile.controller" "FROM golang:${go_version}@sha256:"
+assert_contains "$ROOT_DIR/build/package/Dockerfile.sim-driver" "FROM golang:${go_version}@sha256:"
 
 echo "Install-level E2E policy verified."

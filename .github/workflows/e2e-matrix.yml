@@ -154,7 +154,7 @@ jobs:
         if: matrix.kubernetes == 'v1.35.5'
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Setup pnpm for live dashboard acceptance
         if: matrix.kubernetes == 'v1.35.5'

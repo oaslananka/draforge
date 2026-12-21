@@ -32,7 +32,7 @@
     "linkedom": "0.18.13",
     "typescript": "^5.9.3",
     "vite": "8.4.1",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@11.5.2"
 }

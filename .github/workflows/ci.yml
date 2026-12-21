@@ -177,7 +177,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.5.2
+          version: 11.29.1
 
       - name: Install dependencies
         run: pnpm --dir web install --frozen-lockfile --ignore-scripts
@@ -215,7 +215,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.5.2
+          version: 11.29.1
 
       - name: Install dependencies
         run: pnpm --dir web install --frozen-lockfile --ignore-scripts
@@ -334,7 +334,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.5.2
+          version: 11.29.1
 
       - name: Build web distribution
         run: |

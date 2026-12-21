@@ -3,7 +3,7 @@ module github.com/oaslananka/draforge
 go 1.26.12
 
 require (
-	github.com/charmbracelet/bubbletea v1.3.11
+	github.com/charmbracelet/bubbletea/v2 v2.2.0
 	github.com/spf13/cobra v1.10.2
 	gopkg.in/yaml.v3 v3.0.1
 	k8s.io/api v0.36.5

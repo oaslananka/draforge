@@ -47,8 +47,7 @@ done
 
 # The Node image is digest-pinned and updated by Renovate, so the policy checks the
 # shape of the pin (Node 22 Alpine, full sha256 digest) instead of one fixed digest.
-grep -Eq '^# node:22\.[0-9]+\.[0-9]+-alpine$' "$dockerfile" || fail "$dockerfile must document the Node 22 Alpine image tag"
-grep -Eq '^ARG NODE_IMAGE=node@sha256:[0-9a-f]{64}$' "$dockerfile" || fail "$dockerfile must pin NODE_IMAGE by sha256 digest"
+grep -Eq '^ARG NODE_IMAGE=node:22\.[0-9]+\.[0-9]+-alpine@sha256:[0-9a-f]{64}$' "$dockerfile" || fail "$dockerfile must pin NODE_IMAGE to a Node 22 Alpine tag and its sha256 digest"
 node_base="FROM \${NODE_IMAGE} AS frontend-builder"
 # pnpm in the image must match the version web/package.json declares.
 pnpm_version=$(sed -nE 's/.*"packageManager": "pnpm@([0-9.]+)".*/\1/p' web/package.json)

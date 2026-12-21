@@ -1,34 +1,53 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "group:allNonMajor",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
   "timezone": "Europe/Istanbul",
-  "labels": [
-    "dependencies"
-  ],
-  "dependencyDashboard": true,
+  "schedule": ["* 3-6 * * 1"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": { "enabled": true },
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "automerge": true,
+  "automergeType": "pr",
   "platformAutomerge": true,
-  "prConcurrentLimit": 5,
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "kubernetes": {
+    "managerFilePatterns": ["/^build/remote/.+\\.ya?ml$/"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 3-6 1 * *"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["dependencies", "security"],
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
-      "description": "Automerge safe non-major dependency updates after CI passes",
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "automerge": true
+      "description": "Keep the Go directive and every golang builder image on the same version",
+      "matchDepNames": ["go", "golang"],
+      "groupName": "Go toolchain",
+      "groupSlug": "go-toolchain"
     },
     {
-      "description": "Require manual review for major dependency updates",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false
+      "description": "Major updates come once a month, after two weeks on the registry, one PR each; they merge when CI passes",
+      "matchUpdateTypes": ["major"],
+      "schedule": ["* 3-6 1 * *"],
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "description": "Node.js and pnpm majors are planned upgrades, not automatic ones",
+      "matchDepNames": ["node", "pnpm"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
-  ],
-  "minimumReleaseAge": "7 days",
-  "internalChecksFilter": "strict"
+  ]
 }

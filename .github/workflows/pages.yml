@@ -47,7 +47,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pages: write
-      id-token: write
+      # OIDC permission that deploy-pages needs; it is not a credential.
+      id-token: write # nosemgrep
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

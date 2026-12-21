@@ -106,7 +106,7 @@ jobs:
       - name: Setup Helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
-          version: v3.22.2
+          version: v4.3.3
 
       - name: Create kind cluster config
         run: |
@@ -152,7 +152,7 @@ jobs:
       # disposable kind cluster and installed server as the CLI/API tests.
       - name: Setup Node for live dashboard acceptance
         if: matrix.kubernetes == 'v1.35.5'
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 

@@ -45,13 +45,16 @@ for package in \
   assert_absent "$lockfile" "$package"
 done
 
-node_version_comment='# node:22.23.1-alpine'
-node_image_arg='ARG NODE_IMAGE=node@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2'
+# The Node image is digest-pinned and updated by Renovate, so the policy checks the
+# shape of the pin (Node 22 Alpine, full sha256 digest) instead of one fixed digest.
+grep -Eq '^# node:22\.[0-9]+\.[0-9]+-alpine$' "$dockerfile" || fail "$dockerfile must document the Node 22 Alpine image tag"
+grep -Eq '^ARG NODE_IMAGE=node@sha256:[0-9a-f]{64}$' "$dockerfile" || fail "$dockerfile must pin NODE_IMAGE by sha256 digest"
 node_base="FROM \${NODE_IMAGE} AS frontend-builder"
-corepack_enable='RUN corepack enable && corepack prepare pnpm@11.5.2 --activate'
-pnpm_activate='corepack prepare pnpm@11.5.2 --activate'
-assert_contains "$dockerfile" "$node_version_comment"
-assert_contains "$dockerfile" "$node_image_arg"
+# pnpm in the image must match the version web/package.json declares.
+pnpm_version=$(sed -nE 's/.*"packageManager": "pnpm@([0-9.]+)".*/\1/p' web/package.json)
+[[ -n "$pnpm_version" ]] || fail "web/package.json must declare packageManager pnpm@<version>"
+corepack_enable="RUN corepack enable && corepack prepare pnpm@${pnpm_version} --activate"
+pnpm_activate="corepack prepare pnpm@${pnpm_version} --activate"
 assert_contains "$dockerfile" "$node_base"
 assert_contains "$dockerfile" "$corepack_enable"
 assert_absent "$dockerfile" "npm install --global"

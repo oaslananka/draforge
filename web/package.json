@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.15",
@@ -29,7 +29,7 @@
     "@typescript-eslint/parser": "^8.70.1",
     "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^9.39.5",
-    "linkedom": "0.18.15",
+    "linkedom": "0.18.13",
     "typescript": "^5.9.3",
     "vite": "6.4.6",
     "vitest": "4.1.12"

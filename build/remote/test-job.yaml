@@ -56,7 +56,7 @@ spec:
               mountPath: /tmp
       containers:
         - name: test-runner
-          image: golang:1.26.11
+          image: golang:1.26.12
           workingDir: /workspace
           command:
             - sh
@@ -103,6 +103,7 @@ spec:
         - name: cache
           emptyDir:
             sizeLimit: "2Gi"
+        # go test -race keeps its build work directory in TMPDIR.
         - name: tmp
           emptyDir:
-            sizeLimit: "512Mi"
+            sizeLimit: "2Gi"

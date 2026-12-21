@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for draforge-server
 # Stage 1: Build React Frontend Dashboard
-# node:22.23.1-alpine
-ARG NODE_IMAGE=node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
+# Keep the tag next to the digest so Renovate updates both together.
+ARG NODE_IMAGE=node:22.23.5-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
 FROM ${NODE_IMAGE} AS frontend-builder
 WORKDIR /web
 # Node 22 ships Corepack; avoid a global npm install with unpinned transitive code.
@@ -14,7 +14,7 @@ COPY web/ ./
 RUN pnpm build
 
 # Stage 2: Build Go API Server
-FROM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS backend-builder
+FROM golang:1.26.12@sha256:32e4116251cf38ec753a68834050bf4c973d3fd6678ffc02a0d932d1bcd4b0f3 AS backend-builder
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download

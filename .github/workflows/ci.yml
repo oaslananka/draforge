@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same PR cancels the older run; main runs are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
@@ -125,7 +130,7 @@ jobs:
       # OIDC job below deliberately has no checkout or script execution, so
       # stage public source files + Codecov config alongside the real report.
       - name: Stage Go coverage for isolated upload
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: go-coverage
           path: |
@@ -144,7 +149,7 @@ jobs:
       id-token: write
     steps:
       - name: Download verified coverage artifact
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: go-coverage
 
@@ -229,7 +234,7 @@ jobs:
 
       - name: Upload failed browser diagnostics
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: browser-accessibility-${{ github.run_id }}
           path: |
@@ -395,10 +400,22 @@ jobs:
 
   ci-pass:
     name: CI Pass
+    # Run even when a needed job fails, so this required check reports a real
+    # failure instead of being skipped (GitHub treats a skipped required check as passing).
+    if: always()
     needs: [go, coverage-upload, web, browser, helm, goreleaser, infra]
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Complete
-        run: echo "All CI checks passed successfully!"
+      - name: Verify every needed job succeeded
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS_JSON" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          failed=$(echo "$NEEDS_JSON" | jq -r '[to_entries[] | select(.value.result != "success") | .key] | join(", ")')
+          if [ -n "$failed" ]; then
+            echo "::error::Required CI jobs did not succeed: $failed"
+            exit 1
+          fi
+          echo "All CI checks passed successfully!"

@@ -21,7 +21,7 @@ grep -Fq 'id-token: write' <<<"$coverage_block" || {
   echo "The isolated coverage job must own the OIDC permission." >&2
   exit 1
 }
-grep -Fq 'actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0' <<<"$coverage_block" || {
+grep -Eq 'actions/download-artifact@[0-9a-f]{40}' <<<"$coverage_block" || {
   echo "The isolated coverage job must consume the pinned coverage artifact." >&2
   exit 1
 }
@@ -30,7 +30,7 @@ if grep -Eq '^[[:space:]]+-[[:space:]]+run:|actions/checkout@' <<<"$coverage_blo
   exit 1
 fi
 
-grep -Fq 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' <<<"$go_block" || {
+grep -Eq 'actions/upload-artifact@[0-9a-f]{40}' <<<"$go_block" || {
   echo "The Go job must stage coverage through the pinned artifact action." >&2
   exit 1
 }

@@ -486,8 +486,8 @@ export default function InteractiveGraph({ graphData, onSelectClaim }: Interacti
                 const opacity = hoveredNodeId && !isHovered ? 0.3 : 1;
 
                 return (
+                  <g key={node.id}>
                   <a
-                    key={node.id}
                     href="#"
                     role="button"
                     tabIndex={0}
@@ -517,16 +517,6 @@ export default function InteractiveGraph({ graphData, onSelectClaim }: Interacti
                       strokeWidth={isHovered ? 2.5 : 1.5}
                     />
                     <text
-                      dy=".3em"
-                      fill={nodeForeground(node.type)}
-                      fontSize="10"
-                      fontWeight="bold"
-                      textAnchor="middle"
-                      style={{ pointerEvents: 'none', userSelect: 'none' }}
-                    >
-                      {node.type.substring(0, 3).toUpperCase()}
-                    </text>
-                    <text
                       y={radius + 12}
                       fill="#d3e3f3"
                       fontSize="12"
@@ -537,6 +527,21 @@ export default function InteractiveGraph({ graphData, onSelectClaim }: Interacti
                     </text>
                     </g>
                   </a>
+                  {/* Decorative type badge drawn over the node but outside the link, so the
+                      link's visible text (the node label) stays part of its accessible name. */}
+                  <g transform={`translate(${node.x}, ${node.y})`} style={{ opacity }} aria-hidden="true">
+                    <text
+                      dy=".3em"
+                      fill={nodeForeground(node.type)}
+                      fontSize="10"
+                      fontWeight="bold"
+                      textAnchor="middle"
+                      style={{ pointerEvents: 'none', userSelect: 'none' }}
+                    >
+                      {node.type.substring(0, 3).toUpperCase()}
+                    </text>
+                  </g>
+                  </g>
                 );
               })}
             </g>

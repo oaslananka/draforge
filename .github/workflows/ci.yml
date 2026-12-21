@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same PR cancels the older run; main runs are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
